@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $M_n(\\mathbb C)$ be the algebra of complex $n\\times n$ matrices. For each pair of natural numbers $n,k$ with $1\\le k<n$, define the positive complex-linear map $\\tau_{n,k}\\colon M_n(\\mathbb C)\\to M_n(\\mathbb C)$ by\n$$\n\\tau_{n,k}(X)=(n-k)\\varepsilon(X)+\\sum_{i=1}^{k}\\varepsilon\\bigl(S^i X(S^i)^*\\bigr)-X.\n$$\nIs it true that for every such pair with $\\gcd(n,k)=1$, the map $\\tau_{n,k}$ generates an extreme ray of the cone of positive complex-linear maps from $M_n(\\mathbb C)$ to itself?",
+      "id": "coprime-parameter-scope",
+      "lean_fragment": "∀ n k : ℕ, 1 ≤ k → k < n → Nat.gcd n k = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $M_n(\\mathbb C)$ be the algebra of complex $n\\times n$ matrices. For each pair of natural numbers $n,k$ with $1\\le k<n$, define the positive complex-linear map $\\tau_{n,k}\\colon M_n(\\mathbb C)\\to M_n(\\mathbb C)$ by\n$$\n\\tau_{n,k}(X)=(n-k)\\varepsilon(X)+\\sum_{i=1}^{k}\\varepsilon\\bigl(S^i X(S^i)^*\\bigr)-X.\n$$",
+      "id": "matrix-space-and-cyclic-map",
+      "lean_fragment": "let M := Matrix (Fin n) (Fin n) ℂ\n    let diagProjection : M →ₗ[ℂ] M :=\n      (Matrix.diagonalLinearMap (Fin n) ℂ ℂ) ∘ₗ\n        (Matrix.diagLinearMap (Fin n) ℂ ℂ)\n    let shift : M :=\n      Matrix.of fun i j : Fin n => if i.val = (j.val + 1) % n then 1 else 0\n    let tau : M →ₗ[ℂ] M :=\n      ((n : ℂ) - (k : ℂ)) • diagProjection +\n        (∑ d ∈ Finset.Icc 1 k,\n          diagProjection ∘ₗ\n            ((LinearMap.mulLeft ℂ (shift ^ d)) ∘ₗ\n              (LinearMap.mulRight ℂ ((shift ^ d)ᴴ)))) -\n        LinearMap.id",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The map $\\varepsilon$ keeps the diagonal entries and zeros out the others. For the standard basis indexed by $0,\\ldots,n-1$, the cyclic shift is $Se_j=e_{(j+1)\\bmod n}$. The star denotes the conjugate transpose.",
+      "id": "diagonal-projection-and-shift",
+      "lean_fragment": "let diagProjection : M →ₗ[ℂ] M :=\n      (Matrix.diagonalLinearMap (Fin n) ℂ ℂ) ∘ₗ\n        (Matrix.diagLinearMap (Fin n) ℂ ℂ)\n    let shift : M :=\n      Matrix.of fun i j : Fin n => if i.val = (j.val + 1) % n then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Positivity means preservation of positive semidefinite matrices.",
+      "id": "positivity",
+      "lean_fragment": "let isPositive : (M →ₗ[ℂ] M) → Prop :=\n      fun map => ∀ X : M, X.PosSemidef → (map X).PosSemidef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A map generates an extreme ray if it is nonzero and positive and, whenever $\\tau_{n,k}=B+C$ with $B$ and $C$ positive complex-linear maps, each summand is a nonnegative real multiple of $\\tau_{n,k}$.",
+      "id": "extreme-ray-obligation",
+      "lean_fragment": "tau ≠ 0 ∧ isPositive tau ∧\n      ∀ B C : M →ₗ[ℂ] M, isPositive B → isPositive C → B + C = tau →\n        ∃ b c : ℝ, 0 ≤ b ∧ 0 ≤ c ∧\n          B = (b : ℂ) • tau ∧ C = (c : ℂ) • tau",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-f4ef7f38bcf64e52ee045e1fda8f0e7383acbcb2",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target formalizes the affirmative universal claim using the exact diagonal projection, cyclic shift and positive decomposition condition. The reduction map in dimension three gives a written counterexample.",
+      "credit": "Anindita Bera, Gniewomir Sarbicki and Dariusz Chruściński posed the question and identified the reduction subfamily. They cite the review by Chruściński and Sarbicki for nonextremality of the reduction map above dimension two.",
+      "motivation": "Coprime cyclic maps are known to be optimal. The paper asks whether they also generate extreme rays of the cone of positive complex linear maps.",
+      "statement": "Let $M_n(\\mathbb C)$ be the algebra of complex $n\\times n$ matrices. For each pair of natural numbers $n,k$ with $1\\le k<n$, define the positive complex-linear map $\\tau_{n,k}\\colon M_n(\\mathbb C)\\to M_n(\\mathbb C)$ by\n$$\n\\tau_{n,k}(X)=(n-k)\\varepsilon(X)+\\sum_{i=1}^{k}\\varepsilon\\bigl(S^i X(S^i)^*\\bigr)-X.\n$$\nIs it true that for every such pair with $\\gcd(n,k)=1$, the map $\\tau_{n,k}$ generates an extreme ray of the cone of positive complex-linear maps from $M_n(\\mathbb C)$ to itself?",
+      "title": "Are the cyclic positive maps extremal for coprime parameters?"
+    },
+    "zh": {
+      "contribution": "Lean 目标以肯定式忠实形式化原文的全称问题，保留对角投影、循环移位及正映射分解条件。三维约化映射提供了书面反例。",
+      "credit": "Anindita Bera、Gniewomir Sarbicki 和 Dariusz Chruściński 提出原问题并指出约化映射子族。原文引用 Chruściński 和 Sarbicki 的综述说明约化映射在维数大于二时不极端。",
+      "motivation": "已知互素参数下的循环正映射具有最优性。原文进一步询问这些映射是否也生成复线性正映射锥的极射线。",
+      "statement": "设 $M_n(\\mathbb C)$ 为复数域上的 $n\\times n$ 矩阵代数。对每对满足 $1\\le k<n$ 的自然数 $n,k$，定义复线性正映射 $\\tau_{n,k}\\colon M_n(\\mathbb C)\\to M_n(\\mathbb C)$：\n$$\n\\tau_{n,k}(X)=(n-k)\\varepsilon(X)+\\sum_{i=1}^{k}\\varepsilon\\bigl(S^i X(S^i)^*\\bigr)-X.\n$$\n是否对每对满足上述范围且 $\\gcd(n,k)=1$ 的参数，$\\tau_{n,k}$ 都生成从 $M_n(\\mathbb C)$ 到自身的复线性正映射锥的一条极射线？",
+      "title": "互素参数下的循环正映射是否生成极射线？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-070426-6365-ExtremalityOfCyclicPositiveMapsForCoprimeParameters",
+  "review_scope": {
+    "boundary_cases": "The first and last allowed shift counts are included. Dimensions zero and one have no allowed shift count. The trivial decompositions use coefficients zero and one.",
+    "correspondence": {
+      "conclusion": "The target states that every such map is nonzero and positive and that every decomposition into positive maps is proportional to it with nonnegative real coefficients.",
+      "correspondence": "The Lean target preserves the source domains, exact map, admissible pairs and affirmative direction. Its two summand definition expresses generation of an extreme ray.",
+      "definitions": "Pages one and two give the cone of positive maps, the cyclic matrix formula, the diagonal projection and the forward cyclic permutation of the standard basis.",
+      "hypotheses": "The parameters are natural numbers and the shift count is at least one and strictly below the dimension. Their greatest common divisor is one.",
+      "reviewer": "site-review-7NJ1wvBN4vmBKIiRBFoeBpCy2SaIgJAmuh-56vwFvpA",
+      "scope": "The full question includes the reduction endpoint. The neighboring question about optimized maps lacks fixed quantifiers, and the equal modulus threshold conjecture has its own target.",
+      "source_statement": "The closing paragraph of Section Four on page ten of the first arXiv version asks whether the cyclic maps with coprime parameters are extremal."
+    },
+    "dependencies": "The frozen target imports Mathlib for finite matrices, complex linear maps, finite sums and positive semidefiniteness. The written answer uses the source’s reduction identity and the result it attributes to reference fifteen.",
+    "domains": "Finite square matrices over the complex numbers are indexed from zero. The maps are complex linear and the allowed ray coefficients are nonnegative real numbers.",
+    "nonvacuity": "The three dimensional case with shift count two is admissible. It is the reduction map and the source’s nonextremality statement applies to it.",
+    "preparer": "site-publication-f4ef7f38bcf64e52ee045e1fda8f0e7383acbcb2",
+    "reviewer": "site-review-7NJ1wvBN4vmBKIiRBFoeBpCy2SaIgJAmuh-56vwFvpA",
+    "source_sha256": "7be7f6c3d8868eddd270dc65d41416b8399f2b241d6a82e41c8331b8ff6c3da9",
+    "target_digest": "d6ba65df1ea6d1995734807ce2a39e90cb7f83274f41c419c4fdaa2c0ad53def"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anindita Bera",
+      "Gniewomir Sarbicki",
+      "Dariusz Chruściński"
+    ],
+    "locator": "Section Four, page ten of the first arXiv version, asks the question. Equations Three through Five on pages one and two identify the reduction map at n equal to three and k equal to two, and the discussion of Equation One on page one rules out extremality of that map.",
+    "path": "README.md",
+    "prior_credit": "Bera, Sarbicki, and Chruściński pose the question in the conclusions and identify the reduction-map subfamily in the introduction. On page one they credit the review by Chruściński and Sarbicki for nonextremality of the reduction map in dimensions above two. The three-dimensional reduction map is an admissible coprime case and settles the universal question in the negative.",
+    "revision": "f4ef7f38bcf64e52ee045e1fda8f0e7383acbcb2",
+    "sha256": "7be7f6c3d8868eddd270dc65d41416b8399f2b241d6a82e41c8331b8ff6c3da9"
+  },
+  "source_digest": "7be7f6c3d8868eddd270dc65d41416b8399f2b241d6a82e41c8331b8ff6c3da9",
+  "sources": {
+    "README.md": {
+      "sha256": "7be7f6c3d8868eddd270dc65d41416b8399f2b241d6a82e41c8331b8ff6c3da9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder\n\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, 1 ≤ k → k < n → Nat.gcd n k = 1 →\n    let M := Matrix (Fin n) (Fin n) ℂ\n    let diagProjection : M →ₗ[ℂ] M :=\n      (Matrix.diagonalLinearMap (Fin n) ℂ ℂ) ∘ₗ\n        (Matrix.diagLinearMap (Fin n) ℂ ℂ)\n    let shift : M :=\n      Matrix.of fun i j : Fin n => if i.val = (j.val + 1) % n then 1 else 0\n    let tau : M →ₗ[ℂ] M :=\n      ((n : ℂ) - (k : ℂ)) • diagProjection +\n        (∑ d ∈ Finset.Icc 1 k,\n          diagProjection ∘ₗ\n            ((LinearMap.mulLeft ℂ (shift ^ d)) ∘ₗ\n              (LinearMap.mulRight ℂ ((shift ^ d)ᴴ)))) -\n        LinearMap.id\n    let isPositive : (M →ₗ[ℂ] M) → Prop :=\n      fun map => ∀ X : M, X.PosSemidef → (map X).PosSemidef\n    tau ≠ 0 ∧ isPositive tau ∧\n      ∀ B C : M →ₗ[ℂ] M, isPositive B → isPositive C → B + C = tau →\n        ∃ b c : ℝ, 0 ≤ b ∧ 0 ≤ c ∧\n          B = (b : ℂ) • tau ∧ C = (c : ℂ) • tau\n",
+    "state": "preparing",
+    "target_digest": "d6ba65df1ea6d1995734807ce2a39e90cb7f83274f41c419c4fdaa2c0ad53def"
+  },
+  "target_id": "proposition"
+}

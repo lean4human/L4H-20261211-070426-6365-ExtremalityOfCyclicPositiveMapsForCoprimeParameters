@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The upper endpoint with shift count one below the size is included. Dimensions zero and one allow no admissible pair.",
+      "clause": "coprime-parameter-scope",
+      "conclusion": "Each admissible map must generate an extreme ray. The sentence is a yes or no question and the Lean target freezes its affirmative proposition.",
+      "definitions": "The ordinary greatest common divisor of the matrix size and the shift count is one. The two natural numbers are exactly those indexing the cyclic family.",
+      "dependencies": "The introduction gives the parameter range on page one and the closing question gives the coprimality condition on page ten.",
+      "hypotheses": "The shift count is at least one and strictly below the matrix size. The separate coprimality test applies to the same pair.",
+      "nonvacuity": "Dimension three with shift count two satisfies all three restrictions. A false universal claim can therefore have an admissible counterexample.",
+      "quantifiers": "The question covers every pair of natural number parameters. Its outer quantifier introduces both parameters before imposing the three restrictions.",
+      "scope_and_credit": "Bera, Sarbicki, and Chruściński pose the question in the first arXiv version. The Choi example in the next sentence does not limit its quantifier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The summation includes both shifts one and the shift count. For count one there is one shifted term and the unshifted diagonal term remains.",
+      "clause": "matrix-space-and-cyclic-map",
+      "conclusion": "The map adds the weighted diagonal term and the diagonal projections of the shifted matrices, then subtracts the original input.",
+      "definitions": "The carrier is the complex matrix algebra with both indices in the same finite set. The map is a complex linear endomorphism of that algebra.",
+      "dependencies": "Equations Three through Five give this formula. The Lean expression uses finite summation, left and right multiplication, and the identity linear map.",
+      "hypotheses": "The size and shift count are subject to the outer natural number restrictions. The argument matrix in the defining identity is arbitrary.",
+      "nonvacuity": "At size three and count two the coefficient of the unshifted term is one and the two further summands give the reduction map.",
+      "quantifiers": "At each admissible pair the definition specifies the map on every complex square matrix of the given size.",
+      "scope_and_credit": "The map is the family defined in the introduction of the 2023 source. No Hadamard subtraction or Fourier data enters this map.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last column maps the last basis vector to the first basis vector. Indexing begins at zero in both representations.",
+      "clause": "diagonal-projection-and-shift",
+      "conclusion": "The Lean shift moves the indicated basis vector forward by one modulo the dimension. The adjoint in the next line is conjugate transpose.",
+      "definitions": "Taking the diagonal and rebuilding a diagonal matrix erases all off-diagonal entries. The only nonzero entry in a shift column is at the next row.",
+      "dependencies": "Equation Four defines the canonical diagonal projection and Equation Five defines the shift. The Lean composition uses Mathlib matrix linear maps.",
+      "hypotheses": "The same finite row and column index set represents the canonical basis. The parameter restrictions force the index set to have at least two elements.",
+      "nonvacuity": "For dimension three the shift sends the three standard basis vectors around the full cycle. The diagonal projection fixes every diagonal matrix.",
+      "quantifiers": "The diagonal projection acts on all matrices. The formula for the shift applies at every basis index and wraps at the last index.",
+      "scope_and_credit": "These conventions are part of the external paper’s family definition. The standard basis and the direction of the cyclic shift are preserved.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero matrix and singular positive semidefinite matrices are included. Positive definiteness is unnecessary.",
+      "clause": "positivity",
+      "conclusion": "A positive map sends every positive semidefinite input to a positive semidefinite output in the same matrix algebra.",
+      "definitions": "The same positive semidefinite predicate is applied to the input matrix and to its image under a complex linear map.",
+      "dependencies": "Page one defines positivity as preservation of the matrix positive cone. The Lean predicate uses Mathlib positive semidefiniteness.",
+      "hypotheses": "Only a positive semidefinite input triggers the condition. The map is already complex linear by its type.",
+      "nonvacuity": "The identity linear endomorphism preserves positive semidefiniteness. The cone used for the decomposition has nonzero elements in every admissible dimension.",
+      "quantifiers": "The predicate quantifies over every square complex input matrix and makes its requirement conditional on positive semidefiniteness.",
+      "scope_and_credit": "The 2023 authors distinguish positivity, optimality and extremality. The target uses ordinary positivity for the ambient cone.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A decomposition with one zero summand is included and admits coefficients zero and one. This is the trivial endpoint of the paper’s subtraction description.",
+      "clause": "extreme-ray-obligation",
+      "conclusion": "The conjunction first requires a nonzero positive generator. It then requires each summand in every positive decomposition to be a nonnegative real multiple of it.",
+      "definitions": "The ray condition requires a nonzero positive generator in the real cone of positive complex linear maps. Its two coefficients are real before being cast to complex.",
+      "dependencies": "Page one defines the positive map cone and extremality. The formulation with two summands restates its nontrivial subtraction condition by using the remainder as the second summand.",
+      "hypotheses": "Both summands must preserve positive semidefiniteness and their sum must equal the generator. The manuscript writes the same equality in reverse order.",
+      "nonvacuity": "The admissible reduction case in dimension three has a positive decomposition with a summand that is not proportional to the generator.",
+      "quantifiers": "For each admissible pair the target tests all pairs of complex linear endomorphisms. The scalar witnesses may depend on the decomposition.",
+      "scope_and_credit": "The original authors pose the universal question. Their reduction identity together with the nonextremality fact credited to Chruściński and Sarbicki answers it negatively.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9a634c73304402fd2d3d547fcbfe3e29c206e8cad19d7e9e0f756eec7aa3f97a",
+  "repository": "lean4human/L4H-20261211-070426-6365-ExtremalityOfCyclicPositiveMapsForCoprimeParameters",
+  "reviewer_operation": "site-review-7NJ1wvBN4vmBKIiRBFoeBpCy2SaIgJAmuh-56vwFvpA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The affirmative universal statement matches the closing question on page ten of the first arXiv version. Equations Three through Five and the preceding definition of positivity fix the family, parameter range and cone. The five reviewed clauses cover the restrictions, the map, the projection and shift, positivity and the extreme ray condition. The source’s reduction identity and the nonextremality fact cited on page one settle the question in the negative at dimension three and shift count two. That written answer is credited separately and leaves the frozen proposition in the affirmative direction.",
+  "source_digest": "7be7f6c3d8868eddd270dc65d41416b8399f2b241d6a82e41c8331b8ff6c3da9",
+  "target_id": "proposition"
+}

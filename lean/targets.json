@@ -24,6 +24,30 @@
           "value": "此问考察互素参数下的循环正映射是否在具有最优性的同时，也生成正映射锥的极射线。"
         }
       },
+      "review": {
+        "boundary_cases": "The first and last allowed shift counts are included. Dimensions zero and one have no allowed shift count. The trivial decompositions use coefficients zero and one.",
+        "correspondence": {
+          "conclusion": "The target states that every such map is nonzero and positive and that every decomposition into positive maps is proportional to it with nonnegative real coefficients.",
+          "correspondence": "The Lean target preserves the source domains, exact map, admissible pairs and affirmative direction. Its two summand definition expresses generation of an extreme ray.",
+          "definitions": "Pages one and two give the cone of positive maps, the cyclic matrix formula, the diagonal projection and the forward cyclic permutation of the standard basis.",
+          "hypotheses": "The parameters are natural numbers and the shift count is at least one and strictly below the dimension. Their greatest common divisor is one.",
+          "reviewer": "site-review-7NJ1wvBN4vmBKIiRBFoeBpCy2SaIgJAmuh-56vwFvpA",
+          "scope": "The full question includes the reduction endpoint. The neighboring question about optimized maps lacks fixed quantifiers, and the equal modulus threshold conjecture has its own target.",
+          "source_statement": "The closing paragraph of Section Four on page ten of the first arXiv version asks whether the cyclic maps with coprime parameters are extremal."
+        },
+        "dependencies": "The frozen target imports Mathlib for finite matrices, complex linear maps, finite sums and positive semidefiniteness. The written answer uses the source’s reduction identity and the result it attributes to reference fifteen.",
+        "domains": "Finite square matrices over the complex numbers are indexed from zero. The maps are complex linear and the allowed ray coefficients are nonnegative real numbers.",
+        "evidence": {
+          "audit_sha256": "02300c0f3bea0d6cd483556f3e5bd24c2f8aed435017229b52377440b94df50e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9a634c73304402fd2d3d547fcbfe3e29c206e8cad19d7e9e0f756eec7aa3f97a"
+        },
+        "nonvacuity": "The three dimensional case with shift count two is admissible. It is the reduction map and the source’s nonextremality statement applies to it.",
+        "preparer": "site-publication-f4ef7f38bcf64e52ee045e1fda8f0e7383acbcb2",
+        "reviewer": "site-review-7NJ1wvBN4vmBKIiRBFoeBpCy2SaIgJAmuh-56vwFvpA",
+        "source_sha256": "7be7f6c3d8868eddd270dc65d41416b8399f2b241d6a82e41c8331b8ff6c3da9",
+        "target_digest": "d6ba65df1ea6d1995734807ce2a39e90cb7f83274f41c419c4fdaa2c0ad53def"
+      },
       "source": {
         "authors": [
           "Anindita Bera",
@@ -36,7 +60,7 @@
         "revision": "f4ef7f38bcf64e52ee045e1fda8f0e7383acbcb2",
         "sha256": "7be7f6c3d8868eddd270dc65d41416b8399f2b241d6a82e41c8331b8ff6c3da9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d6ba65df1ea6d1995734807ce2a39e90cb7f83274f41c419c4fdaa2c0ad53def"
     }
   }
