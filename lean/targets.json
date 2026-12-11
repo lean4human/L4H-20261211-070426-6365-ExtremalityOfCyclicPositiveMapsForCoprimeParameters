@@ -11,7 +11,7 @@
   "schema": "mathesis.paper-targets.v1",
   "targets": {
     "proposition": {
-      "kind": "open-question",
+      "kind": "written-result",
       "reading": {
         "en": {
           "statement": "Let $M_n(\\mathbb C)$ be the algebra of complex $n\\times n$ matrices. For each pair of natural numbers $n,k$ with $1\\le k<n$, define the positive complex-linear map $\\tau_{n,k}\\colon M_n(\\mathbb C)\\to M_n(\\mathbb C)$ by\n$$\n\\tau_{n,k}(X)=(n-k)\\varepsilon(X)+\\sum_{i=1}^{k}\\varepsilon\\bigl(S^i X(S^i)^*\\bigr)-X.\n$$\nIs it true that for every such pair with $\\gcd(n,k)=1$, the map $\\tau_{n,k}$ generates an extreme ray of the cone of positive complex-linear maps from $M_n(\\mathbb C)$ to itself?",
@@ -30,11 +30,11 @@
           "Gniewomir Sarbicki",
           "Dariusz Chruściński"
         ],
-        "locator": "Page ten of the first arXiv version, Section Four, the closing paragraph of the conclusions. The defining equations and parameter range appear on pages one and two.",
+        "locator": "Section Four, page ten of the first arXiv version, asks the question. Equations Three through Five on pages one and two identify the reduction map at n equal to three and k equal to two, and the discussion of Equation One on page one rules out extremality of that map.",
         "path": "README.md",
         "prior_credit": "Bera, Sarbicki, and Chruściński pose the question in the conclusions and identify the reduction-map subfamily in the introduction. On page one they credit the review by Chruściński and Sarbicki for nonextremality of the reduction map in dimensions above two. The three-dimensional reduction map is an admissible coprime case and settles the universal question in the negative.",
-        "revision": "c6159b239b870875b9d90fa4e03bf1e46c852a20",
-        "sha256": "c078701a6b6799a82f46b5b08a5a33eac4380d8e123a55ce29147239fee39e94"
+        "revision": "f4ef7f38bcf64e52ee045e1fda8f0e7383acbcb2",
+        "sha256": "7be7f6c3d8868eddd270dc65d41416b8399f2b241d6a82e41c8331b8ff6c3da9"
       },
       "state": "preparing",
       "target_digest": "d6ba65df1ea6d1995734807ce2a39e90cb7f83274f41c419c4fdaa2c0ad53def"
