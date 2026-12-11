@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-070426-6365-ExtremalityOfCyclicPositiveMapsForCoprimeParameters",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $M_n(\\mathbb C)$ be the algebra of complex $n\\times n$ matrices. For each pair of natural numbers $n,k$ with $1\\le k<n$, define the positive complex-linear map $\\tau_{n,k}\\colon M_n(\\mathbb C)\\to M_n(\\mathbb C)$ by\n$$\n\\tau_{n,k}(X)=(n-k)\\varepsilon(X)+\\sum_{i=1}^{k}\\varepsilon\\bigl(S^i X(S^i)^*\\bigr)-X.\n$$\nIs it true that for every such pair with $\\gcd(n,k)=1$, the map $\\tau_{n,k}$ generates an extreme ray of the cone of positive complex-linear maps from $M_n(\\mathbb C)$ to itself?",
+          "title": "Are the cyclic positive maps extremal for coprime parameters?",
+          "value": "The question tests whether optimality in the coprime cyclic family guarantees generation of an extreme ray of the positive-map cone."
+        },
+        "zh": {
+          "statement": "设 $M_n(\\mathbb C)$ 为复数域上的 $n\\times n$ 矩阵代数。对每对满足 $1\\le k<n$ 的自然数 $n,k$，定义复线性正映射 $\\tau_{n,k}\\colon M_n(\\mathbb C)\\to M_n(\\mathbb C)$：\n$$\n\\tau_{n,k}(X)=(n-k)\\varepsilon(X)+\\sum_{i=1}^{k}\\varepsilon\\bigl(S^i X(S^i)^*\\bigr)-X.\n$$\n是否对每对满足上述范围且 $\\gcd(n,k)=1$ 的参数，$\\tau_{n,k}$ 都生成从 $M_n(\\mathbb C)$ 到自身的复线性正映射锥的一条极射线？",
+          "title": "互素参数下的循环正映射是否生成极射线？",
+          "value": "此问考察互素参数下的循环正映射是否在具有最优性的同时，也生成正映射锥的极射线。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anindita Bera",
+          "Gniewomir Sarbicki",
+          "Dariusz Chruściński"
+        ],
+        "locator": "Page ten of the first arXiv version, Section Four, the closing paragraph of the conclusions. The defining equations and parameter range appear on pages one and two.",
+        "path": "README.md",
+        "prior_credit": "Bera, Sarbicki, and Chruściński pose the question in the conclusions and identify the reduction-map subfamily in the introduction. On page one they credit the review by Chruściński and Sarbicki for nonextremality of the reduction map in dimensions above two. The three-dimensional reduction map is an admissible coprime case and settles the universal question in the negative.",
+        "revision": "c6159b239b870875b9d90fa4e03bf1e46c852a20",
+        "sha256": "c078701a6b6799a82f46b5b08a5a33eac4380d8e123a55ce29147239fee39e94"
+      },
+      "state": "preparing",
+      "target_digest": "d6ba65df1ea6d1995734807ce2a39e90cb7f83274f41c419c4fdaa2c0ad53def"
+    }
+  }
 }
